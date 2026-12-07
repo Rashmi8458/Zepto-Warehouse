@@ -6,9 +6,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!-- 1. Exclude the test folder so the main project does not compile tests -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+    <Compile Remove="ZeptoWarehouse.Tests\**" />
+    <Content Remove="ZeptoWarehouse.Tests\**" />
+    <EmbeddedResource Remove="ZeptoWarehouse.Tests\**" />
+    <None Remove="ZeptoWarehouse.Tests\**" />
+  </ItemGroup>
+
+  <!-- 2. Main API Dependencies (including Dapper) -->
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
   </ItemGroup>
 
 </Project>
