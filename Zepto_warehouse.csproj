@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -12,6 +12,9 @@
     <Content Remove="ZeptoWarehouse.Tests\**" />
     <EmbeddedResource Remove="ZeptoWarehouse.Tests\**" />
     <None Remove="ZeptoWarehouse.Tests\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ZeptoWarehouse.Tests.csproj" />
   </ItemGroup>
 
   <!-- 2. Main API Dependencies (including Dapper) -->
