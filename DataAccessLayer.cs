@@ -3,7 +3,7 @@ using Microsoft.Data.SqlClient;
 
 public static class DatabaseConfig
 {
-    public static string ConnectionString = @"Server=np:\\.\pipe\LOCALDB#B5ED19D8\tsql\query;Database=InventoryDb;Trusted_Connection=True;TrustServerCertificate=True;";
+    public static string ConnectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InventoryDb;Trusted_Connection=True;TrustServerCertificate=True;";
 }
 
 public static class ProductRepository
