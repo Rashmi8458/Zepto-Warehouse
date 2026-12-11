@@ -17,13 +17,18 @@ enum UserRole
 public class User
 {
     public int Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-    public string Role { get; set; }
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string Role { get; set; } = "";
 }
 
 public static class StoreService
 {
+    public static void Initialize(string? connectionString)
+    {
+        DatabaseConfig.ConnectionString = connectionString ?? "";
+    }
+
     public static string AddProduct(Product p)
     {
         if (p.StockQuantity < 1 || p.Price < 1)
@@ -53,6 +58,11 @@ public static class StoreService
 
 public static class UserService
 {
+    public static void Initialize(string? connectionString)
+    {
+        DatabaseConfig.ConnectionString = connectionString ?? "";
+    }
+
     public static string AddUser(User u)
     {
         if (string.IsNullOrWhiteSpace(u.Name) || string.IsNullOrWhiteSpace(u.Email))

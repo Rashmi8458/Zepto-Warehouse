@@ -1,9 +1,8 @@
-
 using Microsoft.Data.SqlClient;
 
 public static class DatabaseConfig
 {
-    public static string ConnectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InventoryDb;Trusted_Connection=True;TrustServerCertificate=True;";
+    public static string ConnectionString = "";
 }
 
 public static class ProductRepository

@@ -1,7 +1,13 @@
-
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Read connection string from appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// Pass connection string to your services
+StoreService.Initialize(connectionString);
+UserService.Initialize(connectionString);
 
 var app = builder.Build();
 
@@ -15,6 +21,7 @@ ProductEndpoints.MapEndpoints(app);
 UserEndpoints.MapEndpoints(app);
 
 app.Run();
+
 public class ProductEndpoints
 {
     public static void MapEndpoints(WebApplication app)
@@ -109,4 +116,3 @@ public class UserEndpoints
         });
     }
 }
-
